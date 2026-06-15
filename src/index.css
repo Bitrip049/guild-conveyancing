@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    @apply border-cream-300;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-cream font-sans text-navy antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  ::selection {
+    @apply bg-rose-200 text-navy-900;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif text-navy-800;
+    text-wrap: balance;
+  }
+
+  /* Elegant custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-cream-200;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-navy-200;
+    border: 3px solid #faf8f5;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-rose-400;
+  }
+}
+
+@layer components {
+  /* The signature small overline label used across sections */
+  .overline {
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-widest text-rose-600;
+  }
+  .overline::before {
+    content: '';
+    @apply h-px w-8 bg-rose-400;
+  }
+
+  .overline-center::before {
+    content: '';
+    @apply h-px w-8 bg-rose-400;
+  }
+  .overline-center::after {
+    content: '';
+    @apply h-px w-8 bg-rose-400;
+  }
+
+  /* Subtle paper / canvas texture for navy sections */
+  .bg-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .link-underline {
+    @apply relative;
+  }
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 h-px w-0 bg-rose-500 transition-all duration-300 ease-smooth;
+  }
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* Scroll-reveal: hidden until in view, animated on reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

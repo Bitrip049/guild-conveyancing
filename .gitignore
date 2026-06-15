@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.local
+
+# Env
+.env
+.env.*
+!.env.example
+
+# TS build info + emitted node-config artifacts (from `tsc -b`)
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
